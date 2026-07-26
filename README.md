@@ -1,0 +1,118 @@
+# 🦸 CodeQuest — un jeu pour apprendre à coder
+
+CodeQuest est un petit jeu de programmation dans le navigateur, inspiré de
+[CodeCombat](https://codecombat.com). On y écrit du **code JavaScript** pour
+guider un héros à travers des niveaux : le déplacer, ramasser des gemmes,
+combattre des ennemis et atteindre le portail de sortie.
+
+Aucune installation, aucune dépendance : **ouvre simplement `index.html`** dans
+ton navigateur et joue.
+
+![Aperçu du jeu](docs/preview.png)
+
+## ▶️ Lancer le jeu
+
+```bash
+# Option 1 : ouvrir directement le fichier
+#   -> double-clique sur index.html
+
+# Option 2 : servir en local (recommandé)
+python3 -m http.server 8000
+#   -> ouvre http://localhost:8000
+```
+
+## 🎮 Comment jouer
+
+1. Choisis un niveau dans la colonne de gauche.
+2. Lis l'objectif et écris ton code dans l'éditeur du centre.
+3. Clique sur **▶ Exécuter** (ou `Ctrl`/`Cmd` + `Entrée`).
+4. Regarde ton héros exécuter tes instructions sur le plateau à droite.
+5. Bloqué ? Le bouton **💡 Indice** te donne des pistes progressives.
+
+Ta progression et ton code sont sauvegardés automatiquement dans le navigateur
+(`localStorage`).
+
+## 🧩 Les niveaux
+
+Chaque niveau introduit un concept de programmation :
+
+| # | Niveau            | Concept                          |
+|---|-------------------|----------------------------------|
+| 1 | Premiers pas      | Appeler une fonction             |
+| 2 | Le détour         | Enchaîner des instructions       |
+| 3 | La grande ligne   | La boucle `for`                  |
+| 4 | Chasse aux gemmes | Boucle `while` + perception      |
+| 5 | Le gardien        | Combat                           |
+| 6 | Le labyrinthe     | Conditions + navigation          |
+| 7 | L'arène           | Boucles imbriquées + combat      |
+
+## 📖 L'API du héros
+
+Le code que tu écris dispose de ces fonctions :
+
+| Fonction | Effet |
+|----------|-------|
+| `moveRight(n)`, `moveLeft(n)`, `moveUp(n)`, `moveDown(n)` | Avance de `n` cases (1 par défaut) |
+| `moveTo(cible)` | Va vers une cible en suivant le plus court chemin (BFS, évite murs et ennemis) |
+| `attack(ennemi)` | Frappe un ennemi adjacent |
+| `say("texte")` | Affiche une bulle de dialogue |
+| `findNearestGem()` | Renvoie la gemme la plus proche, ou `null` |
+| `findNearestEnemy()` | Renvoie l'ennemi le plus proche, ou `null` |
+| `hero.pos` | Position `{x, y}` du héros |
+| `hero.health` | Points de vie du héros |
+| `hero.distanceTo(cible)` | Distance (Manhattan) jusqu'à la cible |
+
+Tu peux aussi utiliser tout le JavaScript standard : `for`, `while`, `if`,
+variables, fonctions, etc.
+
+## 🏗️ Architecture du code
+
+Le projet est en HTML/CSS/JavaScript pur, sans build ni dépendance.
+
+```
+index.html        Page du jeu (éditeur + plateau)
+css/style.css     Thème et mise en page
+js/engine.js      Moteur de simulation (grille, héros, ennemis, "frames")
+js/api.js         API exposée au code du joueur (+ pathfinding BFS)
+js/runner.js      Exécution sécurisée du code (garde anti-boucle-infinie)
+js/levels.js      Définition des niveaux (cartes ASCII, objectifs, indices)
+js/game.js        Contrôleur : UI, rendu canvas, animation
+```
+
+**Principe de simulation.** Le code du joueur appelle l'API, qui modifie l'état
+du monde de façon **synchrone** et enregistre une « frame » (photo de l'état)
+après chaque action. Le rendu rejoue ensuite ces frames en les animant. Comme
+l'état est mis à jour immédiatement, les boucles et conditions du joueur peuvent
+lire l'état courant du monde (position des ennemis, gemmes restantes…), tout
+comme dans CodeCombat.
+
+**Sécurité d'exécution.** Deux garde-fous empêchent les blocages :
+le moteur limite le nombre d'actions (`MAX_ACTIONS`), et une garde est injectée
+dans les boucles `for`/`while`/`do` du joueur pour stopper aussi les boucles
+sans effet (ex. `while (true) {}`).
+
+## ➕ Ajouter un niveau
+
+Ajoute un objet dans le tableau `LEVELS` de `js/levels.js` :
+
+```js
+{
+  title: '8 · Mon niveau',
+  concept: 'Ce que le niveau enseigne',
+  goal: 'exit', // 'collect' | 'defeat' | 'collectAndExit' | 'defeatAndExit'
+  description: 'Consigne affichée au joueur.',
+  map: [
+    '#######',
+    '#@...X#',   // @ héros  X sortie  G gemme  E ennemi  # mur  . sol
+    '#######',
+  ],
+  starter: 'moveRight();\n',
+  hints: ['Premier indice…', 'Deuxième indice…'],
+}
+```
+
+## ✅ Tests
+
+Une petite suite Node vérifie que chaque niveau est résoluble et que
+l'exécution du code est robuste (boucles infinies, erreurs). Voir
+`tests/` (les modules sont chargés dans un contexte simulant `window`).

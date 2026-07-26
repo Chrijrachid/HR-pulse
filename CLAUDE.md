@@ -2,84 +2,74 @@
 
 Guidance for AI assistants (and humans) working in this repository.
 
-> **Status: Empty repository / scaffold.**
-> As of the last update, `chrijrachid/hr-pulse` contained no source code, no
-> commits on any branch, and no build tooling. This file is therefore a
-> **starter template**: it records what is (and isn't) here and leaves clearly
-> marked placeholders to fill in once the codebase exists. When you add real
-> code, replace the `TODO` markers below with concrete, verified details and
-> delete this status note.
-
 ---
 
 ## 1. Project overview
 
-- **Name:** HR-Pulse
-- **Purpose:** _TODO — one or two sentences describing what this project does
-  and who it is for._ (The name suggests an HR / employee-engagement or HR
-  analytics product, but nothing in the repo confirms this yet — do not assume.)
-- **Status:** Pre-initialization. No application code committed.
+- **Name:** CodeQuest (repo: `hr-pulse`)
+- **Purpose:** A browser-based "learn to code" game inspired by
+  [CodeCombat](https://codecombat.com). The player writes JavaScript to guide a
+  hero across grid-based levels — moving, collecting gems, fighting enemies, and
+  reaching the exit portal. It teaches functions, loops, conditions and simple
+  algorithms through play.
+- **Status:** Working game, 7 levels. No build step, no dependencies.
 
 ## 2. Repository structure
 
-There is currently **no code** in the repository. Document the layout here as
-directories are added, e.g.:
-
 ```
-TODO — e.g.
-  /apps or /src      application code
-  /packages          shared libraries (if a monorepo)
-  /tests             test suites
-  /docs              documentation
-  /scripts           dev/ops tooling
+index.html        Game page (code editor + game board)
+css/style.css     Dark theme and layout
+js/engine.js      Simulation engine (grid, hero, enemies, animation "frames")
+js/api.js         API exposed to the player's code + BFS pathfinding (moveTo)
+js/runner.js      Safe execution of player code (infinite-loop guards)
+js/levels.js      Level definitions (ASCII maps, goals, hints)
+js/game.js        Controller: UI, canvas rendering, animation
+tests/run.cjs     Node test suite (solvability + execution robustness)
+docs/preview.png  Screenshot used in the README
 ```
 
 ## 3. Tech stack
 
-_TODO — none is established yet._ Fill in once chosen, for example:
-
-- **Language(s):** TODO
-- **Framework(s):** TODO
-- **Package manager:** TODO
-- **Database / storage:** TODO
-- **Key third-party services:** TODO
+- **Language:** Vanilla JavaScript (ES2017+), HTML5 Canvas, CSS.
+- **Framework(s):** None — intentionally dependency-free.
+- **Package manager:** npm (only for the `start`/`test` scripts; no installs).
+- **Storage:** Browser `localStorage` (saved code + solved levels).
 
 ## 4. Development workflow
 
-_No tooling is configured yet._ Record the real commands here once they exist,
-and keep them accurate — an AI assistant will run exactly what is written here.
-
-- **Install dependencies:** `TODO`
-- **Run locally / dev server:** `TODO`
-- **Build:** `TODO`
-- **Run tests:** `TODO`
-- **Lint / format:** `TODO`
-- **Type-check:** `TODO`
+- **Install dependencies:** none required.
+- **Run locally:** `npm start` (serves on http://localhost:8000) — or just open
+  `index.html` directly in a browser.
+- **Build:** none (static files).
+- **Run tests:** `npm test` (runs `node tests/run.cjs`).
+- **Lint / format / type-check:** not configured.
 
 ## 5. Conventions
 
-_TODO — capture project conventions as they emerge:_
+- Plain JS wrapped in IIFEs that attach to a single global namespace `window.Game`
+  (`Game.World`, `Game.buildApi`, `Game.run`, `Game.LEVELS`). No modules/bundler.
+- Comments and player-facing UI strings are in **French**; code identifiers are
+  in English.
+- The simulation is **synchronous**: the player's code mutates world state
+  immediately and each action records a "frame"; `game.js` replays frames with
+  animation. This is what lets player loops/conditions read live world state.
+- Keep it dependency-free and runnable by opening `index.html` — don't introduce
+  a build step without a strong reason.
 
-- Code style / formatter and its config.
-- Naming conventions (files, components, functions).
-- Directory and module organization rules.
-- Commit message format (e.g. Conventional Commits).
-- Testing expectations (coverage, where tests live, how they're named).
-- Error handling and logging patterns.
+## 6. Adding a level
 
-## 6. Git & branching
+Append an object to the `LEVELS` array in `js/levels.js` (see the README's
+"Ajouter un niveau" section). Map symbols: `#` wall, `.` floor, `@` hero start,
+`X` exit, `G` gem, `E` enemy. Then add a reference solution to `tests/run.cjs`
+so the level stays provably solvable.
 
-- **Default branch:** _TODO — not yet created on the remote._
-- **Branch naming:** _TODO._
-- Create a feature branch for changes; do not commit directly to the default
-  branch unless explicitly asked.
-- Keep commit messages clear and descriptive.
+## 7. Git & branching
 
-## 7. Notes for AI assistants
+- Create a feature branch for changes; keep commit messages clear and descriptive.
+- Run `npm test` before committing changes to the engine, API, runner, or levels.
 
-- This repository is currently empty. **Do not invent** structure, files, or
-  commands that do not exist — verify against the working tree before
-  documenting or referencing them.
-- When you introduce the first real code, update every section above with
-  verified details and remove the "Empty repository / scaffold" status note.
-- Prefer running the project's own scripts (once defined) over ad-hoc commands.
+## 8. Notes for AI assistants
+
+- Prefer the project's own scripts (`npm start`, `npm test`) over ad-hoc commands.
+- When changing the engine/API, re-run `tests/run.cjs`; it catches broken levels
+  and execution-safety regressions (infinite-loop handling, error reporting).

@@ -1,0 +1,11 @@
+{
+  "name": "codequest",
+  "version": "1.0.0",
+  "description": "Un jeu de programmation dans le navigateur inspiré de CodeCombat : écris du code pour guider ton héros.",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node tests/run.cjs"
+  },
+  "keywords": ["game", "learn-to-code", "codecombat", "javascript", "education"],
+  "license": "MIT"
+}

@@ -1,0 +1,66 @@
+/*
+ * tests/run.cjs — Vérifie sous Node que chaque niveau est résoluble et que
+ * l'exécution du code joueur est robuste. Les modules du jeu sont écrits pour
+ * le navigateur (global `window`) ; on les charge ici dans un contexte simulé.
+ *
+ * Usage : node tests/run.cjs
+ */
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const root = path.join(__dirname, '..');
+const sandbox = {};
+sandbox.window = sandbox;
+sandbox.Date = Date;
+sandbox.Math = Math;
+sandbox.console = console;
+sandbox.document = { addEventListener() {} };
+vm.createContext(sandbox);
+
+for (const f of ['js/engine.js', 'js/api.js', 'js/runner.js', 'js/levels.js']) {
+  vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), sandbox, { filename: f });
+}
+
+const G = sandbox.Game;
+const LEVELS = G.LEVELS;
+let failures = 0;
+
+// --- 1. Chaque niveau doit être résoluble par une solution de référence ---
+const solutions = [
+  `moveRight(6);`,
+  `moveRight(4); moveDown(2); moveLeft(4);`,
+  `for (let i = 0; i < 12; i++) { moveRight(); }`,
+  `while (findNearestGem()) { moveTo(findNearestGem()); }`,
+  `let e = findNearestEnemy(); moveRight(2); while (e.alive) { attack(e); } moveRight(6);`,
+  `while (findNearestGem()) { moveTo(findNearestGem()); } moveTo({x:9,y:7});`,
+  `while (findNearestEnemy()) { let e = findNearestEnemy(); moveTo(e); while (e.alive) { attack(e); } }`,
+];
+
+console.log('— Résolvabilité des niveaux —');
+LEVELS.forEach((lvl, i) => {
+  const world = new G.World(lvl);
+  const res = G.run(solutions[i], world);
+  const ok = world.status === 'won';
+  if (!ok) failures++;
+  console.log(`${ok ? '✅' : '❌'} L${i + 1} ${lvl.title.padEnd(22)} status=${world.status}` +
+    (res.ok ? '' : `  ERR: ${res.error}`));
+});
+
+// --- 2. Robustesse de l'exécution -----------------------------------------
+console.log('\n— Robustesse de l\'exécution —');
+function expect(name, code, check) {
+  const w = new G.World(LEVELS[0]);
+  const r = G.run(code, w);
+  const ok = check(r, w);
+  if (!ok) failures++;
+  console.log(`${ok ? '✅' : '❌'} ${name}`);
+}
+expect('boucle infinie vide stoppée', 'while(true){}', (r) => r.ok && r.halted === 'loop');
+expect('boucle qui agit stoppée (budget)', 'while(true){moveUp();}', (r) => r.ok && r.halted === 'budget');
+expect('erreur de syntaxe rapportée', 'moveRight(', (r) => !r.ok && /syntaxe/i.test(r.error));
+expect('erreur runtime rapportée', 'foo.bar();', (r) => !r.ok);
+expect('code vide sans plantage', '', (r) => r.ok);
+
+console.log(`\n${failures === 0 ? '✅ Tous les tests passent.' : '❌ ' + failures + ' test(s) en échec.'}`);
+process.exit(failures === 0 ? 0 : 1);
