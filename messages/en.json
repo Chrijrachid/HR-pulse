@@ -1,0 +1,131 @@
+{
+  "app": {
+    "name": "HR-Pulse",
+    "tagline": "HR policy and process management"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "policies": "Policies",
+    "categories": "Categories",
+    "signOut": "Sign out",
+    "signedInAs": "Signed in as {name}"
+  },
+  "common": {
+    "search": "Search",
+    "filter": "Filter",
+    "all": "All",
+    "cancel": "Cancel",
+    "save": "Save",
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back",
+    "loading": "Loading…",
+    "actions": "Actions",
+    "none": "None",
+    "yes": "Yes",
+    "no": "No",
+    "required": "Required"
+  },
+  "auth": {
+    "loginTitle": "Sign in",
+    "loginSubtitle": "Access your HR workspace",
+    "companySlug": "Company ID",
+    "companySlugHint": "Your company code (e.g. acme)",
+    "email": "Email address",
+    "password": "Password",
+    "submit": "Sign in",
+    "invalidCredentials": "Invalid credentials. Check the company, email and password.",
+    "genericError": "Something went wrong. Please try again."
+  },
+  "roles": {
+    "EMPLOYEE": "Employee",
+    "HR_ADMIN": "HR Admin",
+    "SUPER_ADMIN": "Super Admin"
+  },
+  "policyStatus": {
+    "DRAFT": "Draft",
+    "PUBLISHED": "Published",
+    "ARCHIVED": "Archived"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Hello {name}",
+    "kpi": {
+      "publishedPolicies": "Published policies",
+      "draftPolicies": "Drafts",
+      "pendingAcks": "Pending acknowledgements",
+      "acknowledgedRate": "Read rate"
+    },
+    "employee": {
+      "toRead": "Policies to read",
+      "allRead": "You're all caught up: every policy has been read.",
+      "readNow": "Read now"
+    },
+    "admin": {
+      "compliance": "Read compliance",
+      "policy": "Policy",
+      "read": "Read",
+      "coverage": "Coverage",
+      "recentActivity": "Recent activity",
+      "noActivity": "No recent activity.",
+      "publishedOn": "Published on {date}",
+      "acknowledgedBy": "{name} acknowledged \"{title}\""
+    }
+  },
+  "policies": {
+    "title": "HR Policies",
+    "listSubtitle": "Read and acknowledge your company's policies.",
+    "newPolicy": "New policy",
+    "searchPlaceholder": "Search by title…",
+    "category": "Category",
+    "status": "Status",
+    "updatedAt": "Updated",
+    "version": "Version",
+    "noResults": "No policy matches your search.",
+    "empty": "No policies yet.",
+    "readState": {
+      "acknowledged": "Read on {date}",
+      "pending": "To read",
+      "pendingNewVersion": "New version to re-read"
+    },
+    "detail": {
+      "publishedOn": "Published on {date}",
+      "lastUpdated": "Last updated on {date}",
+      "acknowledge": "I acknowledge",
+      "acknowledged": "You acknowledged on {date}",
+      "acknowledgedCount": "{count, plural, =0 {No acknowledgements} one {# acknowledgement} other {# acknowledgements}}",
+      "draftNotice": "This policy is a draft: it is not visible to employees.",
+      "archivedNotice": "This policy is archived."
+    },
+    "form": {
+      "createTitle": "New policy",
+      "editTitle": "Edit policy",
+      "titleLabel": "Title",
+      "categoryLabel": "Category",
+      "noCategory": "— No category —",
+      "bodyLabel": "Content (Markdown)",
+      "bodyHint": "Markdown is supported (headings, lists, bold…).",
+      "saveDraft": "Save draft",
+      "publish": "Publish",
+      "unpublish": "Back to draft",
+      "archive": "Archive",
+      "newVersionNotice": "Editing a published policy creates a new version and invalidates existing acknowledgements."
+    }
+  },
+  "categories": {
+    "title": "Categories",
+    "subtitle": "Organize policies by theme.",
+    "name": "Name",
+    "add": "Add category",
+    "namePlaceholder": "E.g. Leave and absences",
+    "policyCount": "{count, plural, =0 {No policies} one {# policy} other {# policies}}",
+    "empty": "No categories. Create one to classify your policies.",
+    "deleteConfirm": "Delete this category? Associated policies will not be deleted."
+  },
+  "errors": {
+    "unauthorized": "You are not authorized to perform this action.",
+    "notFound": "Resource not found.",
+    "validation": "Some fields are invalid."
+  }
+}

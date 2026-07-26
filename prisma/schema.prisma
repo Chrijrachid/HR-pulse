@@ -1,0 +1,122 @@
+// HR-Pulse — schéma de données (multi-tenant)
+// Chaque table « propriété d'un tenant » porte companyId + index.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  EMPLOYEE
+  HR_ADMIN
+  SUPER_ADMIN // niveau plateforme ; companyId peut être null
+}
+
+enum PolicyStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model Company {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  locale    String   @default("fr")
+  createdAt DateTime @default(now())
+
+  users            User[]
+  policies         Policy[]
+  categories       PolicyCategory[]
+  acknowledgements PolicyAcknowledgement[]
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String
+  passwordHash String
+  name         String?
+  role         Role     @default(EMPLOYEE)
+  locale       String? // surcharge par utilisateur, sinon celle de l'entreprise
+  companyId    String? // null uniquement pour SUPER_ADMIN
+  company      Company? @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+
+  acknowledgements PolicyAcknowledgement[]
+  authoredVersions PolicyVersion[]         @relation("VersionAuthor")
+
+  @@unique([companyId, email]) // email unique par entreprise
+  @@index([companyId])
+}
+
+model PolicyCategory {
+  id        String   @id @default(cuid())
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name      String
+  slug      String
+  policies  Policy[]
+
+  @@unique([companyId, slug])
+  @@index([companyId])
+}
+
+model Policy {
+  id             String          @id @default(cuid())
+  companyId      String
+  company        Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  categoryId     String?
+  category       PolicyCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  title          String
+  status         PolicyStatus    @default(DRAFT)
+  publishDate    DateTime?
+  currentVersion Int             @default(1) // numéro de la version active
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  versions         PolicyVersion[]
+  acknowledgements PolicyAcknowledgement[]
+
+  @@index([companyId])
+  @@index([companyId, status])
+  @@index([companyId, categoryId])
+}
+
+// Instantané immuable par version. Éditer une politique publiée crée une nouvelle version.
+model PolicyVersion {
+  id        String   @id @default(cuid())
+  policyId  String
+  policy    Policy   @relation(fields: [policyId], references: [id], onDelete: Cascade)
+  version   Int
+  title     String // snapshot du titre au moment de la version
+  body      String   @db.Text // Markdown
+  authorId  String?
+  author    User?    @relation("VersionAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+
+  acknowledgements PolicyAcknowledgement[]
+
+  @@unique([policyId, version])
+  @@index([policyId])
+}
+
+// Un accusé de lecture est rattaché à une version : republier invalide les accusés antérieurs.
+model PolicyAcknowledgement {
+  id              String        @id @default(cuid())
+  companyId       String
+  company         Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  policyId        String
+  policy          Policy        @relation(fields: [policyId], references: [id], onDelete: Cascade)
+  policyVersionId String
+  policyVersion   PolicyVersion @relation(fields: [policyVersionId], references: [id], onDelete: Cascade)
+  userId          String
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  acknowledgedAt  DateTime      @default(now())
+
+  @@unique([userId, policyVersionId]) // un accusé par utilisateur et par version
+  @@index([companyId])
+  @@index([policyId])
+}

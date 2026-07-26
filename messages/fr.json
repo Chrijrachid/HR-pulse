@@ -1,0 +1,131 @@
+{
+  "app": {
+    "name": "HR-Pulse",
+    "tagline": "Gestion des politiques et processus RH"
+  },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "policies": "Politiques",
+    "categories": "Catégories",
+    "signOut": "Se déconnecter",
+    "signedInAs": "Connecté·e en tant que {name}"
+  },
+  "common": {
+    "search": "Rechercher",
+    "filter": "Filtrer",
+    "all": "Toutes",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "create": "Créer",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "back": "Retour",
+    "loading": "Chargement…",
+    "actions": "Actions",
+    "none": "Aucun",
+    "yes": "Oui",
+    "no": "Non",
+    "required": "Champ obligatoire"
+  },
+  "auth": {
+    "loginTitle": "Connexion",
+    "loginSubtitle": "Accédez à votre espace RH",
+    "companySlug": "Identifiant entreprise",
+    "companySlugHint": "Le code de votre entreprise (ex. acme)",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "invalidCredentials": "Identifiants invalides. Vérifiez l'entreprise, l'e-mail et le mot de passe.",
+    "genericError": "Une erreur est survenue. Réessayez."
+  },
+  "roles": {
+    "EMPLOYEE": "Employé·e",
+    "HR_ADMIN": "Admin RH",
+    "SUPER_ADMIN": "Super-Admin"
+  },
+  "policyStatus": {
+    "DRAFT": "Brouillon",
+    "PUBLISHED": "Publiée",
+    "ARCHIVED": "Archivée"
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "welcome": "Bonjour {name}",
+    "kpi": {
+      "publishedPolicies": "Politiques publiées",
+      "draftPolicies": "Brouillons",
+      "pendingAcks": "Accusés en attente",
+      "acknowledgedRate": "Taux de lecture"
+    },
+    "employee": {
+      "toRead": "Politiques à lire",
+      "allRead": "Vous êtes à jour : toutes les politiques ont été lues.",
+      "readNow": "Lire maintenant"
+    },
+    "admin": {
+      "compliance": "Conformité de lecture",
+      "policy": "Politique",
+      "read": "Lues",
+      "coverage": "Couverture",
+      "recentActivity": "Activité récente",
+      "noActivity": "Aucune activité récente.",
+      "publishedOn": "Publiée le {date}",
+      "acknowledgedBy": "{name} a accusé lecture de « {title} »"
+    }
+  },
+  "policies": {
+    "title": "Politiques RH",
+    "listSubtitle": "Consultez et accusez lecture des politiques de votre entreprise.",
+    "newPolicy": "Nouvelle politique",
+    "searchPlaceholder": "Rechercher par titre…",
+    "category": "Catégorie",
+    "status": "Statut",
+    "updatedAt": "Mise à jour",
+    "version": "Version",
+    "noResults": "Aucune politique ne correspond à votre recherche.",
+    "empty": "Aucune politique pour le moment.",
+    "readState": {
+      "acknowledged": "Lu le {date}",
+      "pending": "À lire",
+      "pendingNewVersion": "Nouvelle version à relire"
+    },
+    "detail": {
+      "publishedOn": "Publiée le {date}",
+      "lastUpdated": "Dernière mise à jour le {date}",
+      "acknowledge": "J'accuse lecture",
+      "acknowledged": "Vous avez accusé lecture le {date}",
+      "acknowledgedCount": "{count, plural, =0 {Aucun accusé} one {# accusé de lecture} other {# accusés de lecture}}",
+      "draftNotice": "Cette politique est un brouillon : elle n'est pas visible par les employés.",
+      "archivedNotice": "Cette politique est archivée."
+    },
+    "form": {
+      "createTitle": "Nouvelle politique",
+      "editTitle": "Modifier la politique",
+      "titleLabel": "Titre",
+      "categoryLabel": "Catégorie",
+      "noCategory": "— Sans catégorie —",
+      "bodyLabel": "Contenu (Markdown)",
+      "bodyHint": "Le Markdown est pris en charge (titres, listes, gras…).",
+      "saveDraft": "Enregistrer le brouillon",
+      "publish": "Publier",
+      "unpublish": "Repasser en brouillon",
+      "archive": "Archiver",
+      "newVersionNotice": "Modifier une politique publiée créera une nouvelle version et invalidera les accusés de lecture existants."
+    }
+  },
+  "categories": {
+    "title": "Catégories",
+    "subtitle": "Organisez les politiques par thématique.",
+    "name": "Nom",
+    "add": "Ajouter une catégorie",
+    "namePlaceholder": "Ex. Congés et absences",
+    "policyCount": "{count, plural, =0 {Aucune politique} one {# politique} other {# politiques}}",
+    "empty": "Aucune catégorie. Créez-en une pour classer vos politiques.",
+    "deleteConfirm": "Supprimer cette catégorie ? Les politiques associées ne seront pas supprimées."
+  },
+  "errors": {
+    "unauthorized": "Vous n'êtes pas autorisé·e à effectuer cette action.",
+    "notFound": "Ressource introuvable.",
+    "validation": "Certains champs sont invalides."
+  }
+}
