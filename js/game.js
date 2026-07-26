@@ -19,6 +19,7 @@
     solved: loadSolved(), // set des niveaux réussis
     stars: loadStars(),   // { levelIndex: meilleur nombre d'étoiles }
     lastFrame: null,      // dernière frame affichée (pour le rendu au repos)
+    lang: loadLang(),     // 'js' | 'python'
   };
 
   // --- Éléments du DOM ----------------------------------------------------
@@ -49,17 +50,43 @@
       overlayRetry: $('overlay-retry'),
       status: $('status-badge'),
       gutter: $('gutter'),
+      langJs: $('lang-js'),
+      langPy: $('lang-py'),
     };
     el.ctx = el.canvas.getContext('2d');
   }
 
+  // Change de langage : sauvegarde le code courant, bascule, recharge le
+  // code (ou le starter) de ce niveau pour le nouveau langage.
+  function setLang(lang) {
+    if (state.animating || lang === state.lang) return;
+    saveCode(state.levelIndex, el.code.value); // sauve dans l'ancien langage
+    state.lang = lang;
+    saveLang();
+    el.langJs.classList.toggle('active', lang === 'js');
+    el.langPy.classList.toggle('active', lang === 'python');
+    loadLevel(state.levelIndex);
+  }
+
   // --- Persistance (localStorage) ----------------------------------------
-  function codeKey(i) { return 'codequest.code.' + i; }
+  // Le code est sauvegardé séparément par niveau ET par langage.
+  function codeKey(i) { return 'codequest.code.' + state.lang + '.' + i; }
   function loadCode(i) {
     try { return localStorage.getItem(codeKey(i)); } catch (e) { return null; }
   }
   function saveCode(i, code) {
     try { localStorage.setItem(codeKey(i), code); } catch (e) {}
+  }
+  function loadLang() {
+    try { return localStorage.getItem('codequest.lang') === 'python' ? 'python' : 'js'; }
+    catch (e) { return 'js'; }
+  }
+  function saveLang() {
+    try { localStorage.setItem('codequest.lang', state.lang); } catch (e) {}
+  }
+  // Code de départ du niveau selon le langage courant.
+  function starterFor(level) {
+    return state.lang === 'python' ? (level.pyStarter || level.starter) : level.starter;
   }
   function loadSolved() {
     try { return new Set(JSON.parse(localStorage.getItem('codequest.solved') || '[]')); }
@@ -100,7 +127,7 @@
     state.frames = state.world.frames.slice();
 
     const saved = loadCode(i);
-    el.code.value = (saved != null ? saved : lvl.starter);
+    el.code.value = (saved != null ? saved : starterFor(lvl));
     updateGutter();
 
     el.title.textContent = lvl.title;
@@ -169,7 +196,7 @@
     setStatus('exécution…', 'run');
 
     const world = new G.World(LEVELS[state.levelIndex]);
-    const result = G.run(el.code.value, world);
+    const result = G.run(el.code.value, world, state.lang);
 
     state.world = world;
     state.frames = world.frames;
@@ -465,11 +492,13 @@
     cacheDom();
     el.run.onclick = runCode;
     el.reset.onclick = () => {
-      el.code.value = LEVELS[state.levelIndex].starter;
+      el.code.value = starterFor(LEVELS[state.levelIndex]);
       saveCode(state.levelIndex, el.code.value);
       updateGutter();
       loadLevel(state.levelIndex);
     };
+    el.langJs.onclick = () => setLang('js');
+    el.langPy.onclick = () => setLang('python');
     el.hint.onclick = showHint;
     el.overlayNext.onclick = () => {
       if (state.levelIndex < LEVELS.length - 1) loadLevel(state.levelIndex + 1);
@@ -479,6 +508,10 @@
     el.code.addEventListener('keydown', onEditorKey);
     el.code.addEventListener('scroll', () => { el.gutter.scrollTop = el.code.scrollTop; });
     window.addEventListener('resize', () => { if (state.world) { fitCanvas(); drawFrame(state.frames[0], state.frames[0], 1); } });
+
+    // Reflète le langage sauvegardé sur les boutons.
+    el.langJs.classList.toggle('active', state.lang === 'js');
+    el.langPy.classList.toggle('active', state.lang === 'python');
 
     loadLevel(0);
     // Boucle de rendu au repos : redessine la dernière frame affichée pour

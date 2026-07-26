@@ -29,8 +29,16 @@
     return code;
   }
 
-  // Exécute `code` contre `world`. Retourne { ok, error }.
-  function run(code, world) {
+  // Exécute `code` contre `world`. `lang` vaut 'js' (défaut) ou 'python'.
+  // Retourne { ok, error }.
+  function run(code, world, lang) {
+    if (lang === 'python') {
+      try {
+        code = global.Game.transpilePython(code);
+      } catch (e) {
+        return { ok: false, error: 'Erreur de traduction Python : ' + e.message };
+      }
+    }
     const { globals } = global.Game.buildApi(world);
 
     let loopCount = 0;

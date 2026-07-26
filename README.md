@@ -32,6 +32,16 @@ python3 -m http.server 8000
 Ta progression, tes étoiles et ton code sont sauvegardés automatiquement dans
 le navigateur (`localStorage`).
 
+## 🐍 JavaScript ou Python
+
+Un sélecteur en haut de l'éditeur permet de coder en **JavaScript** ou en
+**Python**. En Python, les fonctions existent en `snake_case`
+(`move_right`, `find_nearest_gem`, `move_to`…) et tu utilises l'indentation,
+`def`, `range()`, `if/elif/else`, `and`/`or`/`not`, `True/False/None`. Le code
+Python est traduit en JavaScript par un petit transpileur (sous-ensemble
+pédagogique, sans dépendance — voir `js/python.js`). Ton code est sauvegardé
+séparément pour chaque langage.
+
 ## ⭐ Étoiles
 
 Chaque niveau a un « par » (nombre d'actions cible). À la victoire tu gagnes :

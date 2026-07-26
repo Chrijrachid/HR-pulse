@@ -34,6 +34,10 @@
         '// Fais avancer le héros vers le portail.\n' +
         '// Astuce : moveRight() avance d\'une case.\n' +
         'moveRight();\n',
+      pyStarter:
+        '# Fais avancer le héros vers le portail.\n' +
+        '# Astuce : move_right() avance d\'une case.\n' +
+        'move_right()\n',
       hints: [
         'Le portail est à 6 cases à droite.',
         'Tu peux appeler moveRight() plusieurs fois...',
@@ -59,6 +63,9 @@
       starter:
         '// Suis le couloir jusqu\'au portail.\n' +
         'moveRight(4);\n',
+      pyStarter:
+        '# Suis le couloir jusqu\'au portail.\n' +
+        'move_right(4)\n',
       hints: [
         'Va à droite, puis descends, puis va à gauche.',
         'moveRight(4); moveDown(2); moveLeft(4);',
@@ -82,6 +89,10 @@
         'for (let i = 0; i < 3; i++) {\n' +
         '  moveRight();\n' +
         '}\n',
+      pyStarter:
+        '# Répète un déplacement avec une boucle for.\n' +
+        'for i in range(3):\n' +
+        '    move_right()\n',
       hints: [
         'Le portail est à 12 cases.',
         'for (let i = 0; i < 12; i++) { moveRight(); }',
@@ -110,6 +121,11 @@
         '  let gem = findNearestGem();\n' +
         '  moveTo(gem);\n' +
         '}\n',
+      pyStarter:
+        '# Tant qu\'il reste des gemmes, va vers la plus proche.\n' +
+        'while find_nearest_gem():\n' +
+        '    gem = find_nearest_gem()\n' +
+        '    move_to(gem)\n',
       hints: [
         'findNearestGem() renvoie la gemme la plus proche (ou null).',
         'moveTo(gem) déplace le héros case par case vers la gemme.',
@@ -141,6 +157,14 @@
         '// Attaque tant qu\'il est vivant...\n' +
         '\n' +
         '// Rejoins le portail !\n',
+      pyStarter:
+        '# Approche l\'ennemi, frappe-le, puis va au portail.\n' +
+        'enemy = find_nearest_enemy()\n' +
+        '# Avance à côté de lui...\n' +
+        '\n' +
+        '# Attaque tant qu\'il est vivant...\n' +
+        '\n' +
+        '# Rejoins le portail !\n',
       hints: [
         'moveRight(2) pour arriver juste à gauche de l\'ennemi.',
         'while (enemy.alive) { attack(enemy); }',
@@ -174,6 +198,12 @@
         '}\n' +
         '// Puis rejoins la sortie (en bas à droite) :\n' +
         '// moveTo({ x: 9, y: 7 });\n',
+      pyStarter:
+        '# D\'abord toutes les gemmes, ensuite le portail.\n' +
+        'while find_nearest_gem():\n' +
+        '    move_to(find_nearest_gem())\n' +
+        '# Puis rejoins la sortie (en bas à droite) :\n' +
+        '# move_to({"x": 9, "y": 7})\n',
       hints: [
         'moveTo suit un chemin simple ; s\'il se bloque contre un mur,',
         'décompose le trajet en plusieurs moveTo intermédiaires.',
@@ -212,6 +242,14 @@
         '    attack(enemy);\n' +
         '  }\n' +
         '}\n',
+      pyStarter:
+        '# Nettoie l\'arène ennemi par ennemi.\n' +
+        'while find_nearest_enemy():\n' +
+        '    enemy = find_nearest_enemy()\n' +
+        '    # approche-toi puis frappe tant qu\'il vit\n' +
+        '    move_to(enemy)\n' +
+        '    while enemy.alive:\n' +
+        '        attack(enemy)\n',
       hints: [
         'moveTo(enemy) s\'arrête juste à côté (il ne marche pas sur l\'ennemi).',
         'La riposte fait des dégâts : surveille hero.health si besoin.',
@@ -252,6 +290,18 @@
         '    moveTo(findNearestGem());\n' +
         '  }\n' +
         '}\n',
+      pyStarter:
+        '# Tant qu\'il reste un ennemi OU une gemme...\n' +
+        'while find_nearest_enemy() or find_nearest_gem():\n' +
+        '    enemy = find_nearest_enemy()\n' +
+        '    if enemy:\n' +
+        '        # combats-le\n' +
+        '        move_to(enemy)\n' +
+        '        while enemy.alive:\n' +
+        '            attack(enemy)\n' +
+        '    else:\n' +
+        '        # prends la gemme la plus proche\n' +
+        '        move_to(find_nearest_gem())\n',
       hints: [
         'findNearestEnemy() renvoie null quand tous les ennemis sont vaincus.',
         'Le if choisit : combat si enemy existe, sinon ramassage.',
@@ -286,6 +336,14 @@
         '\n' +
         '// ... puis appelle-la !\n' +
         'collectAll();\n',
+      pyStarter:
+        '# Définis une fonction qui ramasse toutes les gemmes...\n' +
+        'def collect_all():\n' +
+        '    while find_nearest_gem():\n' +
+        '        move_to(find_nearest_gem())\n' +
+        '\n' +
+        '# ... puis appelle-la !\n' +
+        'collect_all()\n',
       hints: [
         'Une fonction se définit avec function nom() { ... }.',
         'À l\'intérieur, une boucle while ramasse tant qu\'il reste une gemme.',
@@ -320,6 +378,15 @@
         '}\n' +
         '// Le boss vaincu, la voie est libre : rejoins le portail.\n' +
         'moveRight(5);\n',
+      pyStarter:
+        '# Le boss a beaucoup de PV : la boucle while frappe jusqu\'au bout.\n' +
+        'boss = find_nearest_enemy()\n' +
+        'move_to(boss)\n' +
+        'say("En garde !")\n' +
+        'while boss.alive:\n' +
+        '    attack(boss)\n' +
+        '# Le boss vaincu, la voie est libre : rejoins le portail.\n' +
+        'move_right(5)\n',
       hints: [
         '40 PV / 5 dégâts = 8 coups pour le vaincre.',
         'La boucle while (boss.alive) répète attack() automatiquement.',

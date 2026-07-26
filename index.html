@@ -31,8 +31,12 @@
     <section class="editor-pane">
       <div class="level-head">
         <h2 id="level-title">Niveau</h2>
-        <span id="level-concept" class="concept"></span>
+        <div class="lang-switch" role="group" aria-label="Langage">
+          <button id="lang-js" class="lang-btn active" data-lang="js">JavaScript</button>
+          <button id="lang-py" class="lang-btn" data-lang="python">Python</button>
+        </div>
       </div>
+      <span id="level-concept" class="concept"></span>
       <p id="level-desc" class="level-desc"></p>
       <p id="goal-text" class="goal"></p>
 
@@ -82,6 +86,7 @@
           <li><code>hero.pos</code>, <code>hero.health</code> — position et vie du héros</li>
           <li><code>hero.distanceTo(cible)</code> — distance jusqu'à la cible</li>
           <li>Tu peux utiliser <code>for</code>, <code>while</code>, <code>if</code>, des variables, des fonctions…</li>
+          <li><strong>En Python</strong> : mêmes fonctions en <code>snake_case</code> (<code>move_right</code>, <code>find_nearest_gem</code>…), avec l'indentation et <code>def</code>, <code>range()</code>, <code>and/or/not</code>, <code>True/False/None</code>.</li>
         </ul>
       </details>
     </section>
@@ -89,6 +94,7 @@
 
   <script src="js/engine.js"></script>
   <script src="js/api.js"></script>
+  <script src="js/python.js"></script>
   <script src="js/runner.js"></script>
   <script src="js/levels.js"></script>
   <script src="js/game.js"></script>

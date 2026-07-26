@@ -57,6 +57,19 @@
       },
     };
 
+    // Alias snake_case (pour le mode Python) — mêmes actions, autre nom.
+    hero.move_right = hero.moveRight;
+    hero.move_left = hero.moveLeft;
+    hero.move_up = hero.moveUp;
+    hero.move_down = hero.moveDown;
+    hero.move_to = hero.moveTo;
+    hero.find_nearest_enemy = hero.findNearestEnemy;
+    hero.find_nearest_gem = hero.findNearestGem;
+    hero.find_enemies = hero.findEnemies;
+    hero.find_gems = hero.findGems;
+    hero.is_enemy_near = hero.isEnemyNear;
+    hero.distance_to = hero.distanceTo;
+
     // --- Helpers internes ---------------------------------------------------
 
     function repeat(n, fn) {
@@ -174,6 +187,16 @@
       findNearestGem: () => hero.findNearestGem(),
       distanceTo: (t) => hero.distanceTo(t),
     };
+
+    // Alias globaux snake_case pour le mode Python.
+    globals.move_right = globals.moveRight;
+    globals.move_left = globals.moveLeft;
+    globals.move_up = globals.moveUp;
+    globals.move_down = globals.moveDown;
+    globals.move_to = globals.moveTo;
+    globals.find_nearest_enemy = globals.findNearestEnemy;
+    globals.find_nearest_gem = globals.findNearestGem;
+    globals.distance_to = globals.distanceTo;
 
     return { hero, globals };
   }

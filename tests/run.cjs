@@ -18,7 +18,7 @@ sandbox.console = console;
 sandbox.document = { addEventListener() {} };
 vm.createContext(sandbox);
 
-for (const f of ['js/engine.js', 'js/api.js', 'js/runner.js', 'js/levels.js']) {
+for (const f of ['js/engine.js', 'js/api.js', 'js/python.js', 'js/runner.js', 'js/levels.js']) {
   vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), sandbox, { filename: f });
 }
 
@@ -58,6 +58,30 @@ LEVELS.forEach((lvl, i) => {
   if (!parOk) failures++;
   console.log(`${ok ? '✅' : '❌'} L${i + 1} ${lvl.title.padEnd(22)} status=${world.status} ` +
     `actions=${world.actions}/par=${lvl.par}${parOk ? '' : ' ⚠️>par'}` +
+    (res.ok ? '' : `  ERR: ${res.error}`));
+});
+
+// --- 1b. Les niveaux sont aussi résolubles en Python (transpileur) ---------
+const pySolutions = [
+  `move_right(6)`,
+  `move_right(4)\nmove_down(2)\nmove_left(4)`,
+  `for i in range(12):\n    move_right()`,
+  `while find_nearest_gem():\n    move_to(find_nearest_gem())`,
+  `e = find_nearest_enemy()\nmove_right(2)\nwhile e.alive:\n    attack(e)\nmove_right(6)`,
+  `while find_nearest_gem():\n    move_to(find_nearest_gem())\nmove_to({"x": 9, "y": 7})`,
+  `while find_nearest_enemy():\n    e = find_nearest_enemy()\n    move_to(e)\n    while e.alive:\n        attack(e)`,
+  `while find_nearest_enemy() or find_nearest_gem():\n    e = find_nearest_enemy()\n    if e:\n        move_to(e)\n        while e.alive:\n            attack(e)\n    else:\n        move_to(find_nearest_gem())`,
+  `def collect_all():\n    while find_nearest_gem():\n        move_to(find_nearest_gem())\n\ncollect_all()`,
+  `b = find_nearest_enemy()\nmove_to(b)\nwhile b.alive:\n    attack(b)\nmove_right(5)`,
+];
+
+console.log('\n— Résolvabilité en Python (transpileur) —');
+LEVELS.forEach((lvl, i) => {
+  const world = new G.World(lvl);
+  const res = G.run(pySolutions[i], world, 'python');
+  const ok = world.status === 'won';
+  if (!ok) failures++;
+  console.log(`${ok ? '✅' : '❌'} L${i + 1} ${lvl.title.padEnd(22)} status=${world.status}` +
     (res.ok ? '' : `  ERR: ${res.error}`));
 });
 
