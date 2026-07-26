@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeQuest — apprends à coder en jouant</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🦸</span>
+      <div>
+        <h1>CodeQuest</h1>
+        <p class="tagline">Écris du code pour guider ton héros — un jeu inspiré de CodeCombat</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a class="topbar-link" href="create.html">🛠️ Créer un niveau</a>
+      <span id="status-badge" class="badge badge-idle">prêt</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Colonne gauche : niveaux -->
+    <aside class="sidebar">
+      <h2>Niveaux</h2>
+      <div id="level-list" class="level-list"></div>
+    </aside>
+
+    <!-- Colonne centre : éditeur -->
+    <section class="editor-pane">
+      <div class="level-head">
+        <h2 id="level-title">Niveau</h2>
+        <div class="lang-switch" role="group" aria-label="Langage">
+          <button id="lang-js" class="lang-btn active" data-lang="js">JavaScript</button>
+          <button id="lang-py" class="lang-btn" data-lang="python">Python</button>
+        </div>
+      </div>
+      <span id="level-concept" class="concept"></span>
+      <p id="level-desc" class="level-desc"></p>
+      <p id="goal-text" class="goal"></p>
+
+      <div class="editor-wrap">
+        <pre id="gutter" class="gutter" aria-hidden="true">1</pre>
+        <textarea id="code" class="code" spellcheck="false" autocomplete="off"
+          autocapitalize="off" wrap="off"></textarea>
+      </div>
+
+      <div class="toolbar">
+        <button id="run-btn" class="btn btn-primary">▶ Exécuter <kbd>Ctrl</kbd>+<kbd>⏎</kbd></button>
+        <button id="reset-btn" class="btn">↺ Réinitialiser</button>
+        <button id="hint-btn" class="btn">💡 Indice</button>
+      </div>
+
+      <div id="console" class="console" aria-live="polite"></div>
+    </section>
+
+    <!-- Colonne droite : jeu -->
+    <section class="game-pane">
+      <div class="health">
+        <span class="health-label">❤️</span>
+        <div class="health-bar"><div id="health-fill" class="health-fill"></div></div>
+        <span id="health-text" class="health-text">— PV</span>
+      </div>
+      <div class="board-wrap">
+        <canvas id="board"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <h2 id="overlay-title">🏆 Niveau réussi !</h2>
+            <p id="overlay-text"></p>
+            <div class="overlay-actions">
+              <button id="overlay-next" class="btn btn-primary">Niveau suivant →</button>
+              <button id="overlay-retry" class="btn">Rester ici</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <details class="api-help">
+        <summary>📖 Aide-mémoire de l'API</summary>
+        <ul>
+          <li><code>moveRight(n)</code>, <code>moveLeft(n)</code>, <code>moveUp(n)</code>, <code>moveDown(n)</code> — avance de <code>n</code> cases (1 par défaut)</li>
+          <li><code>moveTo(cible)</code> — va vers une gemme, un ennemi, ou <code>{x, y}</code></li>
+          <li><code>attack(ennemi)</code> — frappe un ennemi adjacent</li>
+          <li><code>say("texte")</code> — affiche une bulle</li>
+          <li><code>findNearestGem()</code> / <code>findNearestEnemy()</code> — renvoie la cible la plus proche (ou <code>null</code>)</li>
+          <li><code>hero.pos</code>, <code>hero.health</code> — position et vie du héros</li>
+          <li><code>hero.distanceTo(cible)</code> — distance jusqu'à la cible</li>
+          <li>Tu peux utiliser <code>for</code>, <code>while</code>, <code>if</code>, des variables, des fonctions…</li>
+          <li><strong>En Python</strong> : mêmes fonctions en <code>snake_case</code> (<code>move_right</code>, <code>find_nearest_gem</code>…), avec l'indentation et <code>def</code>, <code>range()</code>, <code>and/or/not</code>, <code>True/False/None</code>.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <script src="js/engine.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/python.js"></script>
+  <script src="js/runner.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

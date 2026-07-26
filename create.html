@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeQuest — Éditeur de niveaux</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🛠️</span>
+      <div>
+        <h1>Éditeur de niveaux</h1>
+        <p class="tagline">Dessine ta carte, teste-la, partage-la</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a class="topbar-link" href="index.html">← Retour au jeu</a>
+    </div>
+  </header>
+
+  <main class="creator">
+    <!-- Outils -->
+    <aside class="creator-tools">
+      <h2>Pinceau</h2>
+      <div id="brushes" class="brushes"></div>
+
+      <h2>Taille</h2>
+      <div class="size-row">
+        <label>Largeur <input id="w" type="number" min="3" max="20" value="9" /></label>
+        <label>Hauteur <input id="h" type="number" min="3" max="16" value="6" /></label>
+        <button id="resize" class="btn">Appliquer</button>
+      </div>
+
+      <h2>Objectif</h2>
+      <select id="goal" class="select">
+        <option value="exit">Atteindre le portail</option>
+        <option value="collect">Ramasser toutes les gemmes</option>
+        <option value="defeat">Vaincre tous les ennemis</option>
+        <option value="collectAndExit">Gemmes puis portail</option>
+        <option value="defeatAndExit">Ennemis puis portail</option>
+        <option value="clear">Gemmes + ennemis</option>
+        <option value="clearAndExit">Gemmes + ennemis puis portail</option>
+      </select>
+
+      <h2>Réglages</h2>
+      <div class="settings">
+        <label>PV héros <input id="heroHp" type="number" min="1" value="30" /></label>
+        <label>PV ennemi <input id="enemyHp" type="number" min="1" value="10" /></label>
+        <label>« Par » (⭐⭐⭐) <input id="par" type="number" min="1" value="20" /></label>
+      </div>
+    </aside>
+
+    <!-- Grille + actions -->
+    <section class="creator-main">
+      <div class="creator-hint">
+        Clique (ou clique-glisse) sur la grille pour peindre avec le pinceau choisi.
+        Il faut <strong>un départ 🦸</strong> et un objectif cohérent (portail, gemmes ou ennemis).
+      </div>
+      <div class="board-wrap">
+        <canvas id="editor-board"></canvas>
+      </div>
+
+      <div class="toolbar">
+        <button id="play-btn" class="btn btn-primary">▶ Tester / Jouer</button>
+        <button id="share-btn" class="btn">🔗 Copier le lien de partage</button>
+        <button id="clear-btn" class="btn">🗑️ Tout effacer</button>
+      </div>
+
+      <div id="editor-msg" class="console" aria-live="polite"></div>
+
+      <label class="share-field">
+        <span>Lien de partage</span>
+        <input id="share-url" type="text" readonly placeholder="Clique sur « Tester / Jouer » ou « Copier le lien »" />
+      </label>
+    </section>
+  </main>
+
+  <script src="js/engine.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/creator.js"></script>
+</body>
+</html>
