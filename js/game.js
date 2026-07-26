@@ -6,7 +6,8 @@
   'use strict';
 
   const G = global.Game;
-  const LEVELS = G.LEVELS;
+  // Copie modifiable : un niveau partagé (via #lvl=...) est ajouté à la fin.
+  const LEVELS = G.LEVELS.slice();
 
   // --- État global du contrôleur -----------------------------------------
   const state = {
@@ -86,7 +87,12 @@
   }
   // Code de départ du niveau selon le langage courant.
   function starterFor(level) {
-    return state.lang === 'python' ? (level.pyStarter || level.starter) : level.starter;
+    const js = state.lang === 'python' ? (level.pyStarter || level.starter) : level.starter;
+    if (js != null) return js;
+    // Niveau sans starter (ex. niveau partagé) : commentaire générique.
+    return state.lang === 'python'
+      ? '# À toi de jouer ! Écris ton code ici.\n'
+      : '// À toi de jouer ! Écris ton code ici.\n';
   }
   function loadSolved() {
     try { return new Set(JSON.parse(localStorage.getItem('codequest.solved') || '[]')); }
@@ -513,7 +519,17 @@
     el.langJs.classList.toggle('active', state.lang === 'js');
     el.langPy.classList.toggle('active', state.lang === 'python');
 
-    loadLevel(0);
+    // Niveau partagé dans l'URL (#lvl=...) : on l'ajoute et on l'ouvre.
+    let startIndex = 0;
+    const shared = G.levelFromHash();
+    if (shared) {
+      shared.title = shared.title || '🔗 Niveau partagé';
+      shared.shared = true;
+      LEVELS.push(shared);
+      startIndex = LEVELS.length - 1;
+    }
+
+    loadLevel(startIndex);
     // Boucle de rendu au repos : redessine la dernière frame affichée pour
     // garder l'état final visible et animer le flottement des gemmes.
     (function idle() {

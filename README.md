@@ -53,6 +53,20 @@ Chaque niveau a un « par » (nombre d'actions cible). À la victoire tu gagnes 
 Ton meilleur score par niveau est conservé — rejoue pour optimiser ton code et
 décrocher les 3 étoiles !
 
+## 🛠️ Créer et partager des niveaux
+
+Clique sur **« Créer un niveau »** (en haut du jeu) pour ouvrir l'éditeur
+(`create.html`) :
+
+- Choisis un pinceau (sol, mur 🧱, gemme 💎, ennemi 👹, départ 🦸, sortie 🌀)
+  et **peins la grille** (clic ou clic-glissé).
+- Règle la taille, l'objectif, les points de vie et le « par ».
+- **Tester / Jouer** lance ton niveau ; **Copier le lien de partage** génère
+  un lien `index.html#lvl=...` : le niveau est encodé dans l'URL, donc il
+  suffit de partager le lien — aucun serveur nécessaire.
+
+![L'éditeur de niveaux](docs/editor.png)
+
 ## 🧩 Les niveaux
 
 Chaque niveau introduit un concept de programmation :
