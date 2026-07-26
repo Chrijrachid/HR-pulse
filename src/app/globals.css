@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Rendu du contenu Markdown des politiques */
+.markdown {
+  color: #374151;
+  line-height: 1.7;
+}
+.markdown > * + * {
+  margin-top: 0.85em;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.3;
+}
+.markdown h1 {
+  font-size: 1.5rem;
+  margin-top: 1.2em;
+}
+.markdown h2 {
+  font-size: 1.25rem;
+  margin-top: 1.1em;
+}
+.markdown h3 {
+  font-size: 1.1rem;
+  margin-top: 1em;
+}
+.markdown ul,
+.markdown ol {
+  padding-inline-start: 1.5rem;
+}
+.markdown ul {
+  list-style: disc;
+}
+.markdown ol {
+  list-style: decimal;
+}
+.markdown li + li {
+  margin-top: 0.25em;
+}
+.markdown a {
+  color: #4f46e5;
+  text-decoration: underline;
+}
+.markdown strong {
+  font-weight: 600;
+  color: #111827;
+}
+.markdown blockquote {
+  border-inline-start: 3px solid #e5e7eb;
+  padding-inline-start: 1rem;
+  color: #6b7280;
+}
+.markdown code {
+  background: #f3f4f6;
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.9em;
+}
+.markdown hr {
+  border: 0;
+  border-top: 1px solid #e5e7eb;
+}
+.markdown table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.markdown th,
+.markdown td {
+  border: 1px solid #e5e7eb;
+  padding: 0.5rem 0.75rem;
+  text-align: start;
+}
