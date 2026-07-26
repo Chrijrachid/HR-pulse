@@ -188,6 +188,12 @@
       distanceTo: (t) => hero.distanceTo(t),
     };
 
+    // Quelques fonctions intégrées de Python, utiles dans le code du joueur.
+    globals.str = (x) => String(x);
+    globals.int = (x) => Math.trunc(Number(x));
+    globals.abs = (x) => Math.abs(x);
+    globals.len = (x) => (x && x.length != null ? x.length : 0);
+
     // Alias globaux snake_case pour le mode Python.
     globals.move_right = globals.moveRight;
     globals.move_left = globals.moveLeft;

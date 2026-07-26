@@ -45,6 +45,14 @@ const solutions = [
   `function collectAll(){ while(findNearestGem()){ moveTo(findNearestGem()); } } collectAll();`,
   // 10 — boss
   `let b = findNearestEnemy(); moveTo(b); while (b.alive) { attack(b); } moveRight(5);`,
+  // 11 — compteur
+  `let c = 0; while (findNearestGem()) { moveTo(findNearestGem()); c++; } say("Gemmes : " + c);`,
+  // 12 — fonction avec paramètre
+  `function defeat(e){ moveTo(e); while(e.alive){ attack(e); } } while(findNearestEnemy()){ defeat(findNearestEnemy()); }`,
+  // 13 — grand défi
+  `while(findNearestEnemy()){ let e=findNearestEnemy(); moveTo(e); while(e.alive){attack(e);} }
+   while(findNearestGem()){ moveTo(findNearestGem()); }
+   moveTo({x:9,y:9});`,
 ];
 
 console.log('— Résolvabilité des niveaux —');
@@ -73,6 +81,12 @@ const pySolutions = [
   `while find_nearest_enemy() or find_nearest_gem():\n    e = find_nearest_enemy()\n    if e:\n        move_to(e)\n        while e.alive:\n            attack(e)\n    else:\n        move_to(find_nearest_gem())`,
   `def collect_all():\n    while find_nearest_gem():\n        move_to(find_nearest_gem())\n\ncollect_all()`,
   `b = find_nearest_enemy()\nmove_to(b)\nwhile b.alive:\n    attack(b)\nmove_right(5)`,
+  // 11
+  `c = 0\nwhile find_nearest_gem():\n    move_to(find_nearest_gem())\n    c = c + 1\nsay("Gemmes : " + str(c))`,
+  // 12
+  `def defeat(e):\n    move_to(e)\n    while e.alive:\n        attack(e)\n\nwhile find_nearest_enemy():\n    defeat(find_nearest_enemy())`,
+  // 13
+  `while find_nearest_enemy():\n    e = find_nearest_enemy()\n    move_to(e)\n    while e.alive:\n        attack(e)\nwhile find_nearest_gem():\n    move_to(find_nearest_gem())\nmove_to({"x": 9, "y": 9})`,
 ];
 
 console.log('\n— Résolvabilité en Python (transpileur) —');

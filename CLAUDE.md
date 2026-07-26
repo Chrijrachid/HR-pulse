@@ -12,7 +12,7 @@ Guidance for AI assistants (and humans) working in this repository.
   hero across grid-based levels — moving, collecting gems, fighting enemies, and
   reaching the exit portal. It teaches functions, loops, conditions and simple
   algorithms through play.
-- **Status:** Working game — 10 levels, JS + Python modes, star scoring, a
+- **Status:** Working game — 13 levels, JS + Python modes, star scoring, a
   level editor with URL sharing, GitHub Actions CI. No build step, no
   dependencies.
 

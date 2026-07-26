@@ -393,6 +393,143 @@
         'Une fois le boss mort, sa case devient libre : avance vers X.',
       ],
     },
+
+    {
+      title: '11 · Le comptable',
+      concept: 'Variables & compteur',
+      goal: 'collect',
+      par: 14,
+      description:
+        'Ramasse toutes les gemmes 💎 en les COMPTANT avec une variable,\n' +
+        'puis annonce le total avec say().',
+      map: [
+        '#########',
+        '#@.G.G..#',
+        '#.......#',
+        '#.G...G.#',
+        '#########',
+      ],
+      starter:
+        '// Une variable garde le compte des gemmes ramassées.\n' +
+        'let count = 0;\n' +
+        'while (findNearestGem()) {\n' +
+        '  moveTo(findNearestGem());\n' +
+        '  count = count + 1;\n' +
+        '}\n' +
+        'say("Gemmes : " + count);\n',
+      pyStarter:
+        '# Une variable garde le compte des gemmes ramassées.\n' +
+        'count = 0\n' +
+        'while find_nearest_gem():\n' +
+        '    move_to(find_nearest_gem())\n' +
+        '    count = count + 1\n' +
+        'say("Gemmes : " + str(count))\n',
+      hints: [
+        'Initialise la variable AVANT la boucle : let count = 0;',
+        'Incrémente-la à chaque gemme : count = count + 1;',
+        'En Python, str(count) convertit le nombre en texte.',
+      ],
+    },
+
+    {
+      title: '12 · L\'escouade',
+      concept: 'Fonction avec paramètre',
+      goal: 'defeat',
+      par: 24,
+      description:
+        'Beaucoup d\'ennemis 👹. Écris une fonction qui prend un ennemi en\n' +
+        'PARAMÈTRE et le vainc, puis appelle-la sur chacun.',
+      map: [
+        '#########',
+        '#@..E...#',
+        '#...E...#',
+        '#..E..E.#',
+        '#########',
+      ],
+      enemyHp: 10,
+      heroDamage: 5,
+      heroHp: 80,
+      enemyDamage: 2,
+      starter:
+        '// Une fonction qui reçoit un ennemi (paramètre) et le vainc.\n' +
+        'function defeat(enemy) {\n' +
+        '  moveTo(enemy);\n' +
+        '  while (enemy.alive) {\n' +
+        '    attack(enemy);\n' +
+        '  }\n' +
+        '}\n' +
+        '\n' +
+        'while (findNearestEnemy()) {\n' +
+        '  defeat(findNearestEnemy());\n' +
+        '}\n',
+      pyStarter:
+        '# Une fonction qui reçoit un ennemi (paramètre) et le vainc.\n' +
+        'def defeat(enemy):\n' +
+        '    move_to(enemy)\n' +
+        '    while enemy.alive:\n' +
+        '        attack(enemy)\n' +
+        '\n' +
+        'while find_nearest_enemy():\n' +
+        '    defeat(find_nearest_enemy())\n',
+      hints: [
+        'La fonction se déclare avec un paramètre : function defeat(enemy) { ... }.',
+        'À l\'intérieur, utilise enemy comme d\'habitude.',
+        'Appelle defeat(findNearestEnemy()) tant qu\'il reste un ennemi.',
+      ],
+    },
+
+    {
+      title: '13 · Le grand défi',
+      concept: 'Tout combiner',
+      goal: 'clearAndExit',
+      par: 60,
+      description:
+        'Le donjon final ! Vaincs tous les ennemis 👹, ramasse toutes les\n' +
+        'gemmes 💎, puis rejoins le portail 🌀. À toi de tout combiner.',
+      map: [
+        '###########',
+        '#@..G...E.#',
+        '#.#.###.#.#',
+        '#..G.G.G..#',
+        '#.#.#.#.#.#',
+        '#E..G.G..E#',
+        '#.#.###.#.#',
+        '#..G...G..#',
+        '#####.###.#',
+        '#........X#',
+        '###########',
+      ],
+      enemyHp: 10,
+      heroDamage: 5,
+      heroHp: 90,
+      enemyDamage: 2,
+      starter:
+        '// 1) vaincs les ennemis, 2) ramasse les gemmes, 3) va au portail.\n' +
+        'while (findNearestEnemy()) {\n' +
+        '  let e = findNearestEnemy();\n' +
+        '  moveTo(e);\n' +
+        '  while (e.alive) { attack(e); }\n' +
+        '}\n' +
+        'while (findNearestGem()) {\n' +
+        '  moveTo(findNearestGem());\n' +
+        '}\n' +
+        'moveTo({ x: 9, y: 9 });\n',
+      pyStarter:
+        '# 1) vaincs les ennemis, 2) ramasse les gemmes, 3) va au portail.\n' +
+        'while find_nearest_enemy():\n' +
+        '    e = find_nearest_enemy()\n' +
+        '    move_to(e)\n' +
+        '    while e.alive:\n' +
+        '        attack(e)\n' +
+        'while find_nearest_gem():\n' +
+        '    move_to(find_nearest_gem())\n' +
+        'move_to({"x": 9, "y": 9})\n',
+      hints: [
+        'Traite les problèmes l\'un après l\'autre : ennemis, puis gemmes, puis sortie.',
+        'Réutilise ce que tu as appris : boucles while, moveTo, attack.',
+        'La sortie 🌀 est en bas à droite, en (x:9, y:9).',
+      ],
+    },
   ];
 
   global.Game = global.Game || {};

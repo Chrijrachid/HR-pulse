@@ -83,6 +83,9 @@ Chaque niveau introduit un concept de programmation :
 | 8  | Gemmes et gardiens  | Choisir avec `if` / `else`       |
 | 9  | La patrouille       | Écrire ta propre fonction        |
 | 10 | Le boss             | Combat prolongé + `say`          |
+| 11 | Le comptable        | Variables & compteur             |
+| 12 | L'escouade          | Fonction avec paramètre          |
+| 13 | Le grand défi       | Tout combiner (donjon final)     |
 
 ## 📖 L'API du héros
 
