@@ -88,6 +88,8 @@ body {
 .level-item.solved .lv-num { color: var(--green); }
 .lv-num { width: 20px; text-align: center; font-weight: 700; color: var(--muted); }
 .lv-name { flex: 1; }
+.lv-stars { color: var(--yellow); font-size: 11px; letter-spacing: -1px; }
+.overlay-stars { color: var(--yellow); font-size: 30px; letter-spacing: 2px; margin-top: 6px; }
 
 /* --- Éditeur --- */
 .level-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }

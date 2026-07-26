@@ -17,6 +17,7 @@
     animating: false,
     hintIndex: 0,
     solved: loadSolved(), // set des niveaux réussis
+    stars: loadStars(),   // { levelIndex: meilleur nombre d'étoiles }
     lastFrame: null,      // dernière frame affichée (pour le rendu au repos)
   };
 
@@ -68,6 +69,26 @@
     try { localStorage.setItem('codequest.solved', JSON.stringify([...state.solved])); }
     catch (e) {}
   }
+  function loadStars() {
+    try { return JSON.parse(localStorage.getItem('codequest.stars') || '{}'); }
+    catch (e) { return {}; }
+  }
+  function saveStars() {
+    try { localStorage.setItem('codequest.stars', JSON.stringify(state.stars)); }
+    catch (e) {}
+  }
+
+  // Étoiles selon le nombre d'actions vs le "par" du niveau :
+  //   ⭐⭐⭐ <= par   |   ⭐⭐ <= par*1.5   |   ⭐ sinon (mais réussi)
+  function starsFor(level, actions) {
+    const par = level.par || actions;
+    if (actions <= par) return 3;
+    if (actions <= Math.ceil(par * 1.5)) return 2;
+    return 1;
+  }
+  function starString(n) {
+    return '★★★☆☆☆'.slice(3 - n, 6 - n); // n pleines + (3-n) vides
+  }
 
   // --- Chargement d'un niveau --------------------------------------------
   function loadLevel(i) {
@@ -102,6 +123,8 @@
       case 'defeat': return 'Objectif : vaincre tous les ennemis 👹';
       case 'collectAndExit': return 'Objectif : toutes les gemmes 💎 puis le portail 🌀';
       case 'defeatAndExit': return 'Objectif : tous les ennemis 👹 puis le portail 🌀';
+      case 'clear': return 'Objectif : toutes les gemmes 💎 et tous les ennemis 👹';
+      case 'clearAndExit': return 'Objectif : gemmes 💎 + ennemis 👹 puis le portail 🌀';
       default: return 'Objectif : atteindre le portail 🌀';
     }
   }
@@ -114,7 +137,9 @@
         (i === state.levelIndex ? ' active' : '') +
         (state.solved.has(i) ? ' solved' : '');
       const mark = state.solved.has(i) ? '✅' : (i + 1);
-      li.innerHTML = `<span class="lv-num">${mark}</span> <span class="lv-name">${lvl.title.replace(/^\d+\s*·\s*/, '')}</span>`;
+      const stars = state.stars[i]
+        ? `<span class="lv-stars">${starString(state.stars[i])}</span>` : '';
+      li.innerHTML = `<span class="lv-num">${mark}</span> <span class="lv-name">${lvl.title.replace(/^\d+\s*·\s*/, '')}</span>${stars}`;
       li.onclick = () => { if (!state.animating) loadLevel(i); };
       el.levelList.appendChild(li);
     });
@@ -161,11 +186,17 @@
     world.logs.forEach((l) => logLine(l.text, l.kind));
 
     if (world.status === 'won') {
-      setStatus('réussi 🏆', 'win');
+      const lvl = LEVELS[state.levelIndex];
+      const earned = starsFor(lvl, world.actions);
+      const best = Math.max(state.stars[state.levelIndex] || 0, earned);
+      state.stars[state.levelIndex] = best;
+      saveStars();
+      setStatus('réussi ' + starString(earned), 'win');
       state.solved.add(state.levelIndex);
       saveSolved();
       renderLevelList();
-      showOverlay('win');
+      logLine(`⭐ ${earned}/3 étoiles — ${world.actions} actions (objectif : ${lvl.par}).`, 'hint');
+      showOverlay('win', { earned, best, actions: world.actions, par: lvl.par });
     } else if (world.status === 'lost') {
       setStatus('perdu 💀', 'error');
       showOverlay('lose');
@@ -371,14 +402,21 @@
   }
 
   // --- Overlay victoire / défaite ----------------------------------------
-  function showOverlay(kind) {
+  function showOverlay(kind, info) {
     el.overlay.classList.add('show');
     if (kind === 'win') {
-      el.overlayTitle.textContent = '🏆 Niveau réussi !';
+      el.overlayTitle.innerHTML = '🏆 Niveau réussi !' +
+        (info ? `<div class="overlay-stars">${starString(info.earned)}</div>` : '');
       const hasNext = state.levelIndex < LEVELS.length - 1;
-      el.overlayText.textContent = hasNext
-        ? 'Bravo ! Prêt pour le défi suivant ?'
-        : 'Incroyable ! Tu as terminé tous les niveaux. 🎉';
+      const detail = info
+        ? `${info.actions} actions (objectif ${info.par}). `
+        : '';
+      const perfect = info && info.earned < 3
+        ? 'Refais-le en ' + info.par + ' actions ou moins pour ⭐⭐⭐. '
+        : '';
+      el.overlayText.textContent = detail + perfect + (hasNext
+        ? 'Prêt pour le défi suivant ?'
+        : 'Tu as terminé tous les niveaux. 🎉');
       el.overlayNext.style.display = hasNext ? '' : 'none';
     } else {
       el.overlayTitle.textContent = '💀 Le héros est tombé';

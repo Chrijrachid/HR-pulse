@@ -21,6 +21,7 @@
       title: '1 · Premiers pas',
       concept: 'Appeler une fonction',
       goal: 'exit',
+      par: 6, // ⭐⭐⭐ si résolu en 6 actions ou moins
       description:
         "Amène le héros jusqu'au portail 🌀 à droite.\n" +
         "Chaque appel de moveRight() avance d'une case.",
@@ -44,6 +45,7 @@
       title: '2 · Le détour',
       concept: 'Enchaîner des instructions',
       goal: 'exit',
+      par: 10,
       description:
         "Le chemin fait un coude. Combine moveRight, moveDown et moveLeft\n" +
         'pour rejoindre le portail.',
@@ -67,6 +69,7 @@
       title: '3 · La grande ligne',
       concept: 'La boucle for',
       goal: 'exit',
+      par: 12,
       description:
         'Un long couloir ! Plutôt que répéter moveRight, utilise une boucle.',
       map: [
@@ -89,6 +92,7 @@
       title: '4 · Chasse aux gemmes',
       concept: 'Boucle + perception',
       goal: 'collect',
+      par: 12,
       description:
         'Ramasse TOUTES les gemmes 💎. Utilise findNearestGem() et moveTo()\n' +
         'dans une boucle pour aller vers la plus proche à chaque fois.',
@@ -117,6 +121,7 @@
       title: '5 · Le gardien',
       concept: 'Combat',
       goal: 'defeatAndExit',
+      par: 12,
       description:
         'Un gardien 👹 bloque le passage. Approche-toi puis attack()\n' +
         'jusqu\'à le vaincre, puis file au portail.',
@@ -147,6 +152,7 @@
       title: '6 · Le labyrinthe',
       concept: 'Conditions',
       goal: 'collectAndExit',
+      par: 34,
       description:
         'Récupère les gemmes dispersées dans le labyrinthe, puis atteins\n' +
         'le portail. Combine perception, boucle et déplacement.',
@@ -179,6 +185,7 @@
       title: '7 · L\'arène',
       concept: 'Boucle + condition + combat',
       goal: 'defeat',
+      par: 26,
       description:
         'Plusieurs ennemis ! Boucle : trouve le plus proche, approche-toi,\n' +
         'et attaque-le jusqu\'à ce que l\'arène soit nettoyée.',
@@ -209,6 +216,114 @@
         'moveTo(enemy) s\'arrête juste à côté (il ne marche pas sur l\'ennemi).',
         'La riposte fait des dégâts : surveille hero.health si besoin.',
         'La boucle externe s\'arrête quand il ne reste plus d\'ennemi.',
+      ],
+    },
+
+    {
+      title: '8 · Gemmes et gardiens',
+      concept: 'Choisir avec if / else',
+      goal: 'clear',
+      par: 22,
+      description:
+        'Ramasse les gemmes 💎 ET vaincs les ennemis 👹. À chaque tour,\n' +
+        'décide : s\'il reste un ennemi, combats-le, sinon prends une gemme.',
+      map: [
+        '#########',
+        '#@..G..E#',
+        '#.......#',
+        '#E..G...#',
+        '#...G...#',
+        '#########',
+      ],
+      enemyHp: 10,
+      heroDamage: 5,
+      heroHp: 45,
+      enemyDamage: 3,
+      starter:
+        '// Tant qu\'il reste un ennemi OU une gemme...\n' +
+        'while (findNearestEnemy() || findNearestGem()) {\n' +
+        '  let enemy = findNearestEnemy();\n' +
+        '  if (enemy) {\n' +
+        '    // combats-le\n' +
+        '    moveTo(enemy);\n' +
+        '    while (enemy.alive) { attack(enemy); }\n' +
+        '  } else {\n' +
+        '    // prends la gemme la plus proche\n' +
+        '    moveTo(findNearestGem());\n' +
+        '  }\n' +
+        '}\n',
+      hints: [
+        'findNearestEnemy() renvoie null quand tous les ennemis sont vaincus.',
+        'Le if choisit : combat si enemy existe, sinon ramassage.',
+        'La boucle s\'arrête quand il n\'y a plus ni ennemi ni gemme.',
+      ],
+    },
+
+    {
+      title: '9 · La patrouille',
+      concept: 'Écrire ta propre fonction',
+      goal: 'collect',
+      par: 26,
+      description:
+        'Beaucoup de gemmes dispersées entre des piliers. Écris TA fonction\n' +
+        'pour tout ramasser, puis appelle-la.',
+      map: [
+        '#########',
+        '#@.G.G..#',
+        '#.#.#.#.#',
+        '#G..G..G#',
+        '#.#.#.#.#',
+        '#..G.G..#',
+        '#########',
+      ],
+      starter:
+        '// Définis une fonction qui ramasse toutes les gemmes...\n' +
+        'function collectAll() {\n' +
+        '  while (findNearestGem()) {\n' +
+        '    moveTo(findNearestGem());\n' +
+        '  }\n' +
+        '}\n' +
+        '\n' +
+        '// ... puis appelle-la !\n' +
+        'collectAll();\n',
+      hints: [
+        'Une fonction se définit avec function nom() { ... }.',
+        'À l\'intérieur, une boucle while ramasse tant qu\'il reste une gemme.',
+        'N\'oublie pas d\'appeler collectAll(); après l\'avoir définie.',
+      ],
+    },
+
+    {
+      title: '10 · Le boss',
+      concept: 'Combat prolongé + say',
+      goal: 'defeatAndExit',
+      par: 16,
+      description:
+        'Un boss coriace 👹 garde la sortie. Approche, frappe-le jusqu\'à\n' +
+        'l\'abattre (ça prend plusieurs coups !), puis franchis le portail.',
+      map: [
+        '###########',
+        '#@...E...X#',
+        '###########',
+      ],
+      enemyHp: 40,
+      heroDamage: 5,
+      heroHp: 40,
+      enemyDamage: 2,
+      starter:
+        '// Le boss a beaucoup de PV : la boucle while frappe jusqu\'au bout.\n' +
+        'let boss = findNearestEnemy();\n' +
+        'moveTo(boss);\n' +
+        'say("En garde !");\n' +
+        'while (boss.alive) {\n' +
+        '  attack(boss);\n' +
+        '}\n' +
+        '// Le boss vaincu, la voie est libre : rejoins le portail.\n' +
+        'moveRight(5);\n',
+      hints: [
+        '40 PV / 5 dégâts = 8 coups pour le vaincre.',
+        'La boucle while (boss.alive) répète attack() automatiquement.',
+        'Une fois le boss mort, sa case devient libre : avance vers X.',
       ],
     },
   ];

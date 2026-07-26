@@ -12,7 +12,8 @@ Guidance for AI assistants (and humans) working in this repository.
   hero across grid-based levels — moving, collecting gems, fighting enemies, and
   reaching the exit portal. It teaches functions, loops, conditions and simple
   algorithms through play.
-- **Status:** Working game, 7 levels. No build step, no dependencies.
+- **Status:** Working game, 10 levels, star scoring, GitHub Actions CI. No
+  build step, no dependencies.
 
 ## 2. Repository structure
 
@@ -24,8 +25,9 @@ js/api.js         API exposed to the player's code + BFS pathfinding (moveTo)
 js/runner.js      Safe execution of player code (infinite-loop guards)
 js/levels.js      Level definitions (ASCII maps, goals, hints)
 js/game.js        Controller: UI, canvas rendering, animation
-tests/run.cjs     Node test suite (solvability + execution robustness)
+tests/run.cjs     Node test suite (solvability within par + execution robustness)
 docs/preview.png  Screenshot used in the README
+.github/workflows/ci.yml   Runs `npm test` on push/PR (Node 18 & 20)
 ```
 
 ## 3. Tech stack
@@ -33,7 +35,7 @@ docs/preview.png  Screenshot used in the README
 - **Language:** Vanilla JavaScript (ES2017+), HTML5 Canvas, CSS.
 - **Framework(s):** None — intentionally dependency-free.
 - **Package manager:** npm (only for the `start`/`test` scripts; no installs).
-- **Storage:** Browser `localStorage` (saved code + solved levels).
+- **Storage:** Browser `localStorage` (saved code, solved levels, best stars).
 
 ## 4. Development workflow
 

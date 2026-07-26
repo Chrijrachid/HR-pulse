@@ -29,22 +29,36 @@ python3 -m http.server 8000
 4. Regarde ton héros exécuter tes instructions sur le plateau à droite.
 5. Bloqué ? Le bouton **💡 Indice** te donne des pistes progressives.
 
-Ta progression et ton code sont sauvegardés automatiquement dans le navigateur
-(`localStorage`).
+Ta progression, tes étoiles et ton code sont sauvegardés automatiquement dans
+le navigateur (`localStorage`).
+
+## ⭐ Étoiles
+
+Chaque niveau a un « par » (nombre d'actions cible). À la victoire tu gagnes :
+
+- ⭐⭐⭐ si tu réussis en **≤ par** actions,
+- ⭐⭐ en ≤ 1,5 × par,
+- ⭐ sinon (mais le niveau est réussi).
+
+Ton meilleur score par niveau est conservé — rejoue pour optimiser ton code et
+décrocher les 3 étoiles !
 
 ## 🧩 Les niveaux
 
 Chaque niveau introduit un concept de programmation :
 
-| # | Niveau            | Concept                          |
-|---|-------------------|----------------------------------|
-| 1 | Premiers pas      | Appeler une fonction             |
-| 2 | Le détour         | Enchaîner des instructions       |
-| 3 | La grande ligne   | La boucle `for`                  |
-| 4 | Chasse aux gemmes | Boucle `while` + perception      |
-| 5 | Le gardien        | Combat                           |
-| 6 | Le labyrinthe     | Conditions + navigation          |
-| 7 | L'arène           | Boucles imbriquées + combat      |
+| #  | Niveau              | Concept                          |
+|----|---------------------|----------------------------------|
+| 1  | Premiers pas        | Appeler une fonction             |
+| 2  | Le détour           | Enchaîner des instructions       |
+| 3  | La grande ligne     | La boucle `for`                  |
+| 4  | Chasse aux gemmes   | Boucle `while` + perception      |
+| 5  | Le gardien          | Combat                           |
+| 6  | Le labyrinthe       | Conditions + navigation          |
+| 7  | L'arène             | Boucles imbriquées + combat      |
+| 8  | Gemmes et gardiens  | Choisir avec `if` / `else`       |
+| 9  | La patrouille       | Écrire ta propre fonction        |
+| 10 | Le boss             | Combat prolongé + `say`          |
 
 ## 📖 L'API du héros
 
@@ -97,9 +111,10 @@ Ajoute un objet dans le tableau `LEVELS` de `js/levels.js` :
 
 ```js
 {
-  title: '8 · Mon niveau',
+  title: '11 · Mon niveau',
   concept: 'Ce que le niveau enseigne',
-  goal: 'exit', // 'collect' | 'defeat' | 'collectAndExit' | 'defeatAndExit'
+  goal: 'exit', // exit | collect | defeat | collectAndExit | defeatAndExit | clear | clearAndExit
+  par: 10,      // nombre d'actions cible pour ⭐⭐⭐
   description: 'Consigne affichée au joueur.',
   map: [
     '#######',
@@ -111,8 +126,16 @@ Ajoute un objet dans le tableau `LEVELS` de `js/levels.js` :
 }
 ```
 
-## ✅ Tests
+## ✅ Tests & CI
 
-Une petite suite Node vérifie que chaque niveau est résoluble et que
-l'exécution du code est robuste (boucles infinies, erreurs). Voir
-`tests/` (les modules sont chargés dans un contexte simulant `window`).
+Une petite suite Node (`tests/run.cjs`) vérifie que chaque niveau est résoluble
+**dans son « par »** et que l'exécution du code est robuste (boucles infinies,
+erreurs). Les modules du jeu, écrits pour le navigateur, sont chargés dans un
+contexte simulant `window`.
+
+```bash
+npm test
+```
+
+La CI GitHub Actions (`.github/workflows/ci.yml`) lance ces tests à chaque push
+et pull request (Node 18 et 20).

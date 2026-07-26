@@ -230,6 +230,8 @@
         case 'defeat': return enemiesDone;
         case 'collectAndExit': return gemsDone && atExit;
         case 'defeatAndExit': return enemiesDone && atExit;
+        case 'clear': return gemsDone && enemiesDone;
+        case 'clearAndExit': return gemsDone && enemiesDone && atExit;
         case 'exit':
         default: return !!atExit;
       }

@@ -35,6 +35,16 @@ const solutions = [
   `let e = findNearestEnemy(); moveRight(2); while (e.alive) { attack(e); } moveRight(6);`,
   `while (findNearestGem()) { moveTo(findNearestGem()); } moveTo({x:9,y:7});`,
   `while (findNearestEnemy()) { let e = findNearestEnemy(); moveTo(e); while (e.alive) { attack(e); } }`,
+  // 8 — if/else
+  `while (findNearestEnemy() || findNearestGem()) {
+     let e = findNearestEnemy();
+     if (e) { moveTo(e); while (e.alive) attack(e); }
+     else { moveTo(findNearestGem()); }
+   }`,
+  // 9 — fonction perso
+  `function collectAll(){ while(findNearestGem()){ moveTo(findNearestGem()); } } collectAll();`,
+  // 10 — boss
+  `let b = findNearestEnemy(); moveTo(b); while (b.alive) { attack(b); } moveRight(5);`,
 ];
 
 console.log('— Résolvabilité des niveaux —');
@@ -43,7 +53,11 @@ LEVELS.forEach((lvl, i) => {
   const res = G.run(solutions[i], world);
   const ok = world.status === 'won';
   if (!ok) failures++;
-  console.log(`${ok ? '✅' : '❌'} L${i + 1} ${lvl.title.padEnd(22)} status=${world.status}` +
+  // La solution de référence doit aussi tenir dans le "par" (⭐⭐⭐).
+  const parOk = lvl.par === undefined || world.actions <= lvl.par;
+  if (!parOk) failures++;
+  console.log(`${ok ? '✅' : '❌'} L${i + 1} ${lvl.title.padEnd(22)} status=${world.status} ` +
+    `actions=${world.actions}/par=${lvl.par}${parOk ? '' : ' ⚠️>par'}` +
     (res.ok ? '' : `  ERR: ${res.error}`));
 });
 
